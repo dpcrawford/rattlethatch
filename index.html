@@ -965,7 +965,7 @@ const looks = makeLooks(T, C, renderer, touchy || lite)
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.shadowMap.autoUpdate = false; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.06
 const scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, 2, 220), sun = looks.light(scene); looks.furniture(scene)
 scene.add(looks.tube()); const slide = looks.slide(); scene.add(slide)
-const halo = looks.halo(); halo.visible = false; scene.add(halo); const beacon = looks.beacon(); beacon.position.set(10.8, 0, -10.8); beacon.visible = false; scene.add(beacon)
+const halo = looks.halo(), glint = looks.halo(); halo.visible = glint.visible = false; Object.assign(glint.material, { depthTest: false, opacity: .3 }); glint.renderOrder = 9; scene.add(halo, glint); const beacon = looks.beacon(); beacon.position.set(10.8, 0, -10.8); beacon.visible = false; scene.add(beacon)
 const fast = /[?&]fast/.test(location.search) // for the tests: hurries everything except a person's own go
 const tint = new T.Color(); let base = null, rods = [], glass = null, shade = null, heap = []
 
@@ -1203,7 +1203,7 @@ function frame(now) {
     const v = toy.pull ? Math.abs(toy.pull.v) : 0; let rolling = 0; if (!toy.asleep) for (const m of toy.marbles) if (m.gone >= 0 && !m.tray && m.p.y < C.FOOT) rolling += Math.min(1.5, Math.hypot(m.v.x, m.v.z) / 25); sound.slide(v, toy.pull ? toy.pull.load : 0, rolling)
     slide.rotation.y = toy.facing
     const lit = sel >= 0 ? sel : hovered, on = lit >= 0 && !toy.sticks[lit].out && (phase === 'aim' || phase === 'cpu'); halo.visible = on; if (on) { const s = toy.sticks[lit]; halo.position.copy(s.p); halo.quaternion.set(s.q.x, s.q.y, s.q.z, s.q.w); halo.material.opacity = sel >= 0 ? .85 : .5 }
-    rods.forEach((m, i) => { m.material.emissiveIntensity = on && i === lit ? .28 : 0 })
+    const picked = on && sel >= 0; rods.forEach((m, i) => { m.material.emissiveIntensity = on && i === lit ? .28 : 0; m.material.color.setScalar(picked && i !== lit ? .28 : 1) }); glint.visible = picked; if (picked) { glint.position.copy(halo.position); glint.quaternion.copy(halo.quaternion) } // the rest go dark, and the chosen one shows through whatever is in front
   }
   view(dt); if (toy) marks()
   if (beacon.visible) { beacon.shine(calm ? .6 : (.5 + .5 * Math.sin(clock * 2)) ** 2); if (!calm && frames % 2) dirty = Math.max(dirty, 1) }
