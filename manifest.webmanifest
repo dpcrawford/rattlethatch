@@ -1,0 +1,31 @@
+{
+  "name": "Rattlethatch",
+  "short_name": "Rattlethatch",
+  "description": "A stick-and-marble game for the tabletop. Pull out one stick each turn without dropping the marbles. Play alone, against the computer or with friends. Free, no sign-up.",
+  "id": "/rattlethatch/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf1dd",
+  "theme_color": "#fbf1dd",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
